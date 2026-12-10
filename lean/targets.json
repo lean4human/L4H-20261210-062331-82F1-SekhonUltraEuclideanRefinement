@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062331-82F1-SekhonUltraEuclideanRefinement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $R$ be an integral domain and $f\\colon R\\setminus\\{0\\}\\to\\mathbb N$ an ultra-Euclidean function, with $\\mathbb N=\\{0,1,2,\\ldots\\}$. Define its refinement by\n$$\n\\widetilde f(a)=\\min\\{f(ac):c\\in R\\setminus\\{0\\}\\},\\qquad a\\in R\\setminus\\{0\\}.\n$$\nMust $\\widetilde f$ be ultra-Euclidean on $R$ for every such $R$ and $f$?",
+          "title": "Sekhon’s conjecture on refinement of ultra-Euclidean functions",
+          "value": "Rogers’s refinement preserves Euclidean division and adds multiplicative monotonicity. This conjecture asks whether the additive max inequality also survives the refinement."
+        },
+        "zh": {
+          "statement": "设 $R$ 为整环，$f\\colon R\\setminus\\{0\\}\\to\\mathbb N$ 为超欧几里得函数，其中 $\\mathbb N=\\{0,1,2,\\ldots\\}$。定义 $f$ 的精化为\n$$\n\\widetilde f(a)=\\min\\{f(ac):c\\in R\\setminus\\{0\\}\\},\\qquad a\\in R\\setminus\\{0\\}.\n$$\n对每个这样的 $R$ 和 $f$，$\\widetilde f$ 是否仍为 $R$ 上的超欧几里得函数？",
+          "title": "Sekhon 关于超欧几里得函数精化的猜想",
+          "value": "Rogers 精化保留欧几里得除法性质，并使函数在取倍数时单调不减。这个猜想问精化后是否也保留加法的最大值不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Senan Sekhon"
+        ],
+        "locator": "arXiv:2604.24399v2, §5 (Further investigation), p. 6, unnumbered Conjecture “If f is ultra-Euclidean on R, so is f̃.” Definitions 2.1, 2.5 and 2.8 are on pp. 2–3.",
+        "path": "README.md",
+        "prior_credit": "Senan Sekhon posed the conjecture in §5. The paper credits Kenneth Rogers for the refinement and proves in Proposition 2.6 that it yields a strongly Euclidean function. The fixed TrureTuring declaration refutes the full conjecture by exhibiting an ultra-Euclidean function on the Laurent polynomial ring over the two-element field whose refinement fails the max inequality.",
+        "revision": "978710b1518353ab36023015728913fb05a4727f",
+        "sha256": "3594f9236e8425dde5cf77df24682e92e370988c96e76d4009a22495e5a36feb"
+      },
+      "state": "preparing",
+      "target_digest": "e149444d399c54598d654256f975545f3e7a2d54cb5afcdcf7840aca9497a8b8"
+    }
+  }
 }
