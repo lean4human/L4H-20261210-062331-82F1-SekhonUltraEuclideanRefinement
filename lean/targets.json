@@ -24,6 +24,30 @@
           "value": "Rogers 精化保留欧几里得除法性质，并使函数在取倍数时单调不减。这个猜想问精化后是否也保留加法的最大值不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is allowed as dividend or remainder. A remainder of zero needs no function value. The additive inequality is tested when both summands and their sum are nonzero.",
+        "correspondence": {
+          "conclusion": "The exact refinement satisfies both Euclidean division and the additive maximum inequality on the same integral domain.",
+          "correspondence": "The target uses Nonzero for the function domain, Nat.find for the least attained value and UltraEuclidean on both sides of the same forward implication.",
+          "definitions": "The conventions fix the integral domain and nonnegative integers. Definitions 2.1, 2.5 and 2.8 fix Euclidean division, minimum refinement and the additional additive maximum inequality.",
+          "hypotheses": "The carrier is an integral domain and the input function on its nonzero elements satisfies Euclidean division and the additive maximum inequality.",
+          "reviewer": "site-review-pPKFNlqW4Sf8_tWO4sCH33ddkOoaB7PImdyF5ErbQ1w",
+          "scope": "The registered proposition is the function refinement conjecture. The separate classification corollary in §5 and the uniqueness theorem in §4 have their own statements.",
+          "source_statement": "The unnumbered conjecture in §5, printed p. 6, asks whether the refinement of every ultra-Euclidean function on an integral domain is ultra-Euclidean."
+        },
+        "dependencies": "The target uses Mathlib ring and domain classes, nonzero multiplication and Nat.find. The upper level implication is self-contained in the target file. The separate solution imports the fixed TrureTuring refutation.",
+        "domains": "The main target quantifies over carriers in Lean Type and over all natural-valued functions on their nonzero subtypes. Division takes arbitrary dividends and nonzero divisors.",
+        "evidence": {
+          "audit_sha256": "d2b131b030840ea571dbee0fc9c931156bced062b0763bcbcb6277a5ef2075f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "31a01d8be96923b90df4dbd548dcbc356ce3dd736a546c6bf457876228e9d045"
+        },
+        "nonvacuity": "The multiplier 1 makes each minimum set nonempty. The input hypotheses hold, for example, for degree on a polynomial ring over a field, as stated after Definition 2.8.",
+        "preparer": "site-publication-978710b1518353ab36023015728913fb05a4727f",
+        "reviewer": "site-review-pPKFNlqW4Sf8_tWO4sCH33ddkOoaB7PImdyF5ErbQ1w",
+        "source_sha256": "3594f9236e8425dde5cf77df24682e92e370988c96e76d4009a22495e5a36feb",
+        "target_digest": "e149444d399c54598d654256f975545f3e7a2d54cb5afcdcf7840aca9497a8b8"
+      },
       "source": {
         "authors": [
           "Senan Sekhon"
@@ -34,7 +58,7 @@
         "revision": "978710b1518353ab36023015728913fb05a4727f",
         "sha256": "3594f9236e8425dde5cf77df24682e92e370988c96e76d4009a22495e5a36feb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e149444d399c54598d654256f975545f3e7a2d54cb5afcdcf7840aca9497a8b8"
     }
   }

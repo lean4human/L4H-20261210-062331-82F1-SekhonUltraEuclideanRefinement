@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An integral domain here is a commutative ring with $1\\ne0$ and no zero divisors.",
+      "id": "integral-domain",
+      "lean_fragment": "∀ (R : Type) [CommRing R] [IsDomain R] (f : SekhonUltraRefinement.Nonzero R → ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $R$ be an integral domain and $f\\colon R\\setminus\\{0\\}\\to\\mathbb N$ an ultra-Euclidean function, with $\\mathbb N=\\{0,1,2,\\ldots\\}$.",
+      "id": "function-domain-and-codomain",
+      "lean_fragment": "abbrev SekhonUltraRefinement.Nonzero (R : Type u) [Zero R] := {a : R // a ≠ 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $a\\in R$ and every $b\\in R\\setminus\\{0\\}$ there exist $q,r\\in R$ with $a=qb+r$, and either $r=0$ or $r\\ne0$ and $g(r)<g(b)$.",
+      "id": "euclidean-division",
+      "lean_fragment": "∀ (a b : R) (hb : b ≠ 0), ∃ q r : R,\n    a = q * b + r ∧ (r = 0 ∨ ∃ hr : r ≠ 0, f ⟨r, hr⟩ < f ⟨b, hb⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all $a,b\\in R\\setminus\\{0\\}$ with $a+b\\ne0$, one has $g(a+b)\\le\\max\\{g(a),g(b)\\}$.",
+      "id": "additive-maximum",
+      "lean_fragment": "∀ (a b : SekhonUltraRefinement.Nonzero R) (hab : (a : R) + (b : R) ≠ 0),\n    f ⟨(a : R) + (b : R), hab⟩ ≤ max (f a) (f b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A function $g\\colon R\\setminus\\{0\\}\\to\\mathbb N$ is ultra-Euclidean if both conditions hold.",
+      "id": "ultra-euclidean-conjunction",
+      "lean_fragment": "SekhonUltraRefinement.Euclidean f ∧ SekhonUltraRefinement.MaxInequality f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\widetilde f(a)=\\min\\{f(ac):c\\in R\\setminus\\{0\\}\\},\\qquad a\\in R\\setminus\\{0\\}.",
+      "id": "minimum-refinement",
+      "lean_fragment": "∃ n : ℕ, ∃ c : SekhonUltraRefinement.Nonzero R, f (SekhonUltraRefinement.nonzeroMul a c) = n :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The minimum in the refinement is attained. Its defining set contains $f(a)$ by taking $c=1$.",
+      "id": "minimum-attainment",
+      "lean_fragment": "⟨f (SekhonUltraRefinement.nonzeroMul a ⟨1, one_ne_zero⟩), ⟨1, one_ne_zero⟩, rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $\\widetilde f$ be ultra-Euclidean on $R$ for every such $R$ and $f$?",
+      "id": "universal-refinement-implication",
+      "lean_fragment": "SekhonUltraRefinement.UltraEuclidean f →\n      SekhonUltraRefinement.UltraEuclidean (SekhonUltraRefinement.refinement f)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-978710b1518353ab36023015728913fb05a4727f",
+  "reading": {
+    "en": {
+      "contribution": "This registration states the full conjecture in Lean using functions on nonzero elements and an attained minimum over all nonzero multipliers. The proof submission can cite TrureTuring’s fixed refutation of the same implication.",
+      "credit": "Senan Sekhon posed the conjecture in §5 of arXiv:2604.24399v2 and credits Kenneth Rogers for the refinement. TrureTuring supplied the formal refutation at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "Rogers’s refinement preserves Euclidean division and is monotone under multiplication by nonzero elements. Sekhon asks whether the additive maximum inequality also survives refinement.",
+      "statement": "Let $R$ be an integral domain and $f\\colon R\\setminus\\{0\\}\\to\\mathbb N$ an ultra-Euclidean function, with $\\mathbb N=\\{0,1,2,\\ldots\\}$. Define its refinement by\n$$\n\\widetilde f(a)=\\min\\{f(ac):c\\in R\\setminus\\{0\\}\\},\\qquad a\\in R\\setminus\\{0\\}.\n$$\nMust $\\widetilde f$ be ultra-Euclidean on $R$ for every such $R$ and $f$?",
+      "title": "Sekhon’s conjecture on refinement of ultra-Euclidean functions"
+    },
+    "zh": {
+      "contribution": "本登记将完整的精化猜想陈述为 Lean 命题，明确函数的非零定义域，并对所有非零乘数取能达到的最小值。解答可引用 TrureTuring 在固定提交上对同一蕴含的否证。",
+      "credit": "Senan Sekhon 在 arXiv:2604.24399v2 第 5 节提出猜想，并把精化构造归于 Kenneth Rogers。TrureTuring 在固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 给出了形式化否证。",
+      "motivation": "Rogers 精化保留欧几里得除法性质，并使函数值在乘以非零元素后单调不减。Sekhon 问精化后是否也保留加法的最大值不等式。",
+      "statement": "设 $R$ 为整环，$f\\colon R\\setminus\\{0\\}\\to\\mathbb N$ 为超欧几里得函数，其中 $\\mathbb N=\\{0,1,2,\\ldots\\}$。定义 $f$ 的精化为\n$$\n\\widetilde f(a)=\\min\\{f(ac):c\\in R\\setminus\\{0\\}\\},\\qquad a\\in R\\setminus\\{0\\}.\n$$\n对每个这样的 $R$ 和 $f$，$\\widetilde f$ 是否仍为 $R$ 上的超欧几里得函数？",
+      "title": "Sekhon 关于超欧几里得函数精化的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062331-82F1-SekhonUltraEuclideanRefinement",
+  "review_scope": {
+    "boundary_cases": "Zero is allowed as dividend or remainder. A remainder of zero needs no function value. The additive inequality is tested when both summands and their sum are nonzero.",
+    "correspondence": {
+      "conclusion": "The exact refinement satisfies both Euclidean division and the additive maximum inequality on the same integral domain.",
+      "correspondence": "The target uses Nonzero for the function domain, Nat.find for the least attained value and UltraEuclidean on both sides of the same forward implication.",
+      "definitions": "The conventions fix the integral domain and nonnegative integers. Definitions 2.1, 2.5 and 2.8 fix Euclidean division, minimum refinement and the additional additive maximum inequality.",
+      "hypotheses": "The carrier is an integral domain and the input function on its nonzero elements satisfies Euclidean division and the additive maximum inequality.",
+      "reviewer": "site-review-pPKFNlqW4Sf8_tWO4sCH33ddkOoaB7PImdyF5ErbQ1w",
+      "scope": "The registered proposition is the function refinement conjecture. The separate classification corollary in §5 and the uniqueness theorem in §4 have their own statements.",
+      "source_statement": "The unnumbered conjecture in §5, printed p. 6, asks whether the refinement of every ultra-Euclidean function on an integral domain is ultra-Euclidean."
+    },
+    "dependencies": "The target uses Mathlib ring and domain classes, nonzero multiplication and Nat.find. The upper level implication is self-contained in the target file. The separate solution imports the fixed TrureTuring refutation.",
+    "domains": "The main target quantifies over carriers in Lean Type and over all natural-valued functions on their nonzero subtypes. Division takes arbitrary dividends and nonzero divisors.",
+    "nonvacuity": "The multiplier 1 makes each minimum set nonempty. The input hypotheses hold, for example, for degree on a polynomial ring over a field, as stated after Definition 2.8.",
+    "preparer": "site-publication-978710b1518353ab36023015728913fb05a4727f",
+    "reviewer": "site-review-pPKFNlqW4Sf8_tWO4sCH33ddkOoaB7PImdyF5ErbQ1w",
+    "source_sha256": "3594f9236e8425dde5cf77df24682e92e370988c96e76d4009a22495e5a36feb",
+    "target_digest": "e149444d399c54598d654256f975545f3e7a2d54cb5afcdcf7840aca9497a8b8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Senan Sekhon"
+    ],
+    "locator": "arXiv:2604.24399v2, §5 (Further investigation), p. 6, unnumbered Conjecture “If f is ultra-Euclidean on R, so is f̃.” Definitions 2.1, 2.5 and 2.8 are on pp. 2–3.",
+    "path": "README.md",
+    "prior_credit": "Senan Sekhon posed the conjecture in §5. The paper credits Kenneth Rogers for the refinement and proves in Proposition 2.6 that it yields a strongly Euclidean function. The fixed TrureTuring declaration refutes the full conjecture by exhibiting an ultra-Euclidean function on the Laurent polynomial ring over the two-element field whose refinement fails the max inequality.",
+    "revision": "978710b1518353ab36023015728913fb05a4727f",
+    "sha256": "3594f9236e8425dde5cf77df24682e92e370988c96e76d4009a22495e5a36feb"
+  },
+  "source_digest": "3594f9236e8425dde5cf77df24682e92e370988c96e76d4009a22495e5a36feb",
+  "sources": {
+    "README.md": {
+      "sha256": "3594f9236e8425dde5cf77df24682e92e370988c96e76d4009a22495e5a36feb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Sekhon, arXiv:2604.24399v2, §5 and Definitions 2.1, 2.5 and 2.8.\n-- Definitions adapted from TrureTuring at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.\nuniverse u\n\nabbrev SekhonUltraRefinement.Nonzero (R : Type u) [Zero R] := {a : R // a ≠ 0}\n\ndef SekhonUltraRefinement.Euclidean {R : Type u} [CommRing R] (f : SekhonUltraRefinement.Nonzero R → ℕ) : Prop :=\n  ∀ (a b : R) (hb : b ≠ 0), ∃ q r : R,\n    a = q * b + r ∧ (r = 0 ∨ ∃ hr : r ≠ 0, f ⟨r, hr⟩ < f ⟨b, hb⟩)\n\ndef SekhonUltraRefinement.MaxInequality {R : Type u} [CommRing R] (f : SekhonUltraRefinement.Nonzero R → ℕ) : Prop :=\n  ∀ (a b : SekhonUltraRefinement.Nonzero R) (hab : (a : R) + (b : R) ≠ 0),\n    f ⟨(a : R) + (b : R), hab⟩ ≤ max (f a) (f b)\n\ndef SekhonUltraRefinement.UltraEuclidean {R : Type u} [CommRing R] (f : SekhonUltraRefinement.Nonzero R → ℕ) : Prop :=\n  SekhonUltraRefinement.Euclidean f ∧ SekhonUltraRefinement.MaxInequality f\n\ndef SekhonUltraRefinement.nonzeroMul {R : Type u} [CommRing R] [IsDomain R]\n    (a c : SekhonUltraRefinement.Nonzero R) : SekhonUltraRefinement.Nonzero R :=\n  ⟨(a : R) * (c : R), mul_ne_zero a.property c.property⟩\n\nprivate theorem SekhonUltraRefinement.multipleValue_exists {R : Type u} [CommRing R] [IsDomain R]\n    (f : SekhonUltraRefinement.Nonzero R → ℕ) (a : SekhonUltraRefinement.Nonzero R) :\n    ∃ n : ℕ, ∃ c : SekhonUltraRefinement.Nonzero R, f (SekhonUltraRefinement.nonzeroMul a c) = n :=\n  ⟨f (SekhonUltraRefinement.nonzeroMul a ⟨1, one_ne_zero⟩), ⟨1, one_ne_zero⟩, rfl⟩\n\n/-- The attained minimum over every nonzero multiplier. -/\nnoncomputable def SekhonUltraRefinement.refinement {R : Type u} [CommRing R] [IsDomain R]\n    (f : SekhonUltraRefinement.Nonzero R → ℕ) (a : SekhonUltraRefinement.Nonzero R) : ℕ :=\n  @Nat.find _ (Classical.decPred _) (SekhonUltraRefinement.multipleValue_exists f a)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type) [CommRing R] [IsDomain R] (f : SekhonUltraRefinement.Nonzero R → ℕ),\n    SekhonUltraRefinement.UltraEuclidean f →\n      SekhonUltraRefinement.UltraEuclidean (SekhonUltraRefinement.refinement f)\n",
+    "state": "preparing",
+    "target_digest": "e149444d399c54598d654256f975545f3e7a2d54cb5afcdcf7840aca9497a8b8"
+  },
+  "target_id": "proposition"
+}
