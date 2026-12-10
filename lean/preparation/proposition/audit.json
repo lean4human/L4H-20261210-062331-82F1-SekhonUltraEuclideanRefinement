@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The nontriviality hypothesis expresses the displayed condition that one differs from zero.",
+      "clause": "integral-domain",
+      "conclusion": "The forward implication concerns refinement on that carrier with its original ring operations.",
+      "definitions": "CommRing supplies a commutative ring with identity. IsDomain supplies nontriviality and absence of zero divisors.",
+      "dependencies": "The target obtains nonzero products from mul_ne_zero for the multiplication used in the refinement.",
+      "hypotheses": "The conjunctive ring and domain typeclass hypotheses apply to the same carrier R throughout the target.",
+      "nonvacuity": "Fields supply integral domain instances. Their nonzero subtypes contain one, so the class has concrete examples.",
+      "quantifiers": "The carrier is universally quantified over integral domains in Lean Type at the top level.",
+      "scope_and_credit": "The domain convention appears in Sekhon’s preliminary conventions on printed p. 1 and in Definition 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded from the domain and is an allowed natural number value. Both distinctions appear in the Lean types.",
+      "clause": "function-domain-and-codomain",
+      "conclusion": "The refinement produces another natural-valued function with the same nonzero subtype as its domain.",
+      "definitions": "Nonzero packages an element of R with its nonzero proof. The binder for f in wishpool_target_prop names this subtype and uses ℕ.",
+      "dependencies": "The nonzero subtype is used by division comparisons, addition comparisons and the refinement value set.",
+      "hypotheses": "The ultra-Euclidean premise restricts the universally quantified input functions by the two explicit laws.",
+      "nonvacuity": "One belongs to the nonzero subtype of every integral domain, and the natural numbers include zero.",
+      "quantifiers": "For each integral domain the target quantifies over every map from its nonzero subtype to the natural numbers.",
+      "scope_and_credit": "The codomain follows Sekhon’s conventions and Definition 2.1, including the remark on values at zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero dividend is permitted. A zero remainder immediately satisfies its branch without evaluating the function.",
+      "clause": "euclidean-division",
+      "conclusion": "The displayed division identity holds in both branches, with a strictly smaller remainder value in the nonzero branch.",
+      "definitions": "Euclidean uses the equality a = q * b + r and a disjunction for zero remainder or strict descent.",
+      "dependencies": "CommRing supplies the arithmetic and zero. Proofs hb and hr allow the function arguments on their nonzero subtypes.",
+      "hypotheses": "The proof hb witnesses the nonzero divisor. In the strict branch hr witnesses the nonzero remainder.",
+      "nonvacuity": "For example, in a field every valid divisor allows quotient a times its inverse and remainder zero.",
+      "quantifiers": "For every dividend a and nonzero divisor b, there exist a quotient q and remainder r in the same ring.",
+      "scope_and_credit": "This is the existence condition in Sekhon’s Definition 2.1 on printed p. 2, including its first remark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A sum of zero triggers no comparison, and all three arguments evaluated by the function are nonzero.",
+      "clause": "additive-maximum",
+      "conclusion": "The inequality is non-strict and its left side is the value at the sum.",
+      "definitions": "MaxInequality compares the value at the sum to the maximum of the two summand values.",
+      "dependencies": "Ring addition builds the sum and the natural number order and maximum compare the values.",
+      "hypotheses": "Nonzero types both summands and hab supplies the nonzero proof for the sum.",
+      "nonvacuity": "The degree example following Definition 2.8 shows the additive comparison holds on a nontrivial polynomial domain.",
+      "quantifiers": "Every pair of nonzero summands is covered when the sum is nonzero, including equal summands when permitted.",
+      "scope_and_credit": "This is precisely the additional inequality in Sekhon’s Definition 2.8, printed p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each component retains its own nonzero guards and the division law permits a zero remainder.",
+      "clause": "ultra-euclidean-conjunction",
+      "conclusion": "The refinement must satisfy both of these same conditions for the conjecture to hold.",
+      "definitions": "UltraEuclidean combines the existence of Euclidean divisions with the additive maximum inequality.",
+      "dependencies": "The Lean conjunction depends on Euclidean and MaxInequality with the same ring and function arguments.",
+      "hypotheses": "The two component conditions apply together to the input function on its fixed integral domain.",
+      "nonvacuity": "The paper gives degree on a polynomial ring over a field as an ultra-Euclidean function.",
+      "quantifiers": "The conjunction applies to the same function under each component’s full universal quantification.",
+      "scope_and_credit": "Definition 2.8 combines Definition 2.1 with the additive inequality. Strong and unique Euclideanity are separately defined in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The multiplier ranges over all nonzero elements, including units and any nonunits. The minimum value may be zero.",
+      "clause": "minimum-refinement",
+      "conclusion": "The refinement applies Nat.find to the inhabited value predicate, yielding its least natural number and hence an attained minimum.",
+      "definitions": "The value predicate asks whether a natural n is equal to f evaluated at a nonzero product a times c.",
+      "dependencies": "The least-witness construction uses the value predicate in multipleValue_exists and classical decidability in refinement.",
+      "hypotheses": "Both factors are nonzero in an integral domain. The nonzeroMul definition supplies the proof that the product is in the function domain.",
+      "nonvacuity": "The product with the multiplier one produces an admissible value for every nonzero a.",
+      "quantifiers": "For each nonzero a the admissible values range over all nonzero multipliers c in R.",
+      "scope_and_credit": "This is Sekhon’s Definition 2.5 and equation (1), with multiplier c in place of the paper’s bound letter b.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness also works when a is a unit and when its natural value is zero.",
+      "clause": "minimum-attainment",
+      "conclusion": "Multiplication by one gives the original value f(a). Nat.find yields a least admitted natural value.",
+      "definitions": "The existence proof packages a natural value, the multiplier one and a proof that applying the function to the product gives that value.",
+      "dependencies": "The product equal to a uses the right identity law. Nat.find supplies the attained least natural number.",
+      "hypotheses": "The integral domain gives one_ne_zero and mul_ne_zero, so the witness uses well-defined nonzero subtype elements.",
+      "nonvacuity": "The set contains the value from multiplier one, including on the smallest integral domains.",
+      "quantifiers": "The multiplier one supplies an inhabitant of the value predicate for each nonzero a and every input function.",
+      "scope_and_credit": "Proposition 2.6 begins with this well-definedness argument for the refinement on printed p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guards on zero inputs, zero remainders and zero sums carry over to the output through the same predicate.",
+      "clause": "universal-refinement-implication",
+      "conclusion": "The target asserts that the refinement is ultra-Euclidean whenever f is ultra-Euclidean, in the direction of the unnumbered conjecture.",
+      "definitions": "Both sides unfold the same conjunction of Euclidean and MaxInequality. The output function is given by Nat.find on the multiple-value predicate.",
+      "dependencies": "The fixed target depends on its local definitions. The registered upstream result separately supplies the negation of the matching claim.",
+      "hypotheses": "The sole premise on f is ultra-Euclideanity. The carrier is an integral domain throughout.",
+      "nonvacuity": "The premise is realized by the degree example and the frozen refinement is defined for every permitted input.",
+      "quantifiers": "The outer binders quantify over integral domains in Lean Type and every natural-valued function on their nonzero elements.",
+      "scope_and_credit": "Sekhon posed this conjecture in §5 and reported it open in v2. TrureTuring later supplied the formal refutation of this implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "31a01d8be96923b90df4dbd548dcbc356ce3dd736a546c6bf457876228e9d045",
+  "repository": "lean4human/L4H-20261210-062331-82F1-SekhonUltraEuclideanRefinement",
+  "reviewer_operation": "site-review-pPKFNlqW4Sf8_tWO4sCH33ddkOoaB7PImdyF5ErbQ1w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement is the unnumbered conjecture in §5 of arXiv:2604.24399v2. The integral domain and natural values follow its conventions and Definition 2.1. Definitions 2.1 and 2.8 supply the division and additive maximum clauses, and Definition 2.5 with equation (1) supplies the minimum over all nonzero multiples. The witness using one and the least-value definition account for attainment. The concluding implication preserves the precise domain, quantifiers and direction. The following classification corollary and the earlier uniqueness theorem have separate statements.",
+  "source_digest": "3594f9236e8425dde5cf77df24682e92e370988c96e76d4009a22495e5a36feb",
+  "target_id": "proposition"
+}
